@@ -5,12 +5,17 @@
   "description": "API Testing portfolio for JSONPlaceholder using Postman, Newman, and GitHub Actions.",
   "scripts": {
     "test": "npm run test:api",
-    "test:api": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json --bail",
+    "test:api": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json",
     "pretest:report": "node -e \"require('fs').mkdirSync('reports', { recursive: true })\"",
-    "test:report": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export ./reports/newman-report.html"
+    "test:report": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export ./reports/newman-report.html",
+    "pretest:junit": "node -e \"require('fs').mkdirSync('reports', { recursive: true })\"",
+    "test:junit": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json -r cli,junitfull --reporter-junitfull-export ./reports/newman-results.xml",
+    "pretest:ci": "node -e \"require('fs').mkdirSync('reports', { recursive: true })\"",
+    "test:ci": "newman run ./postman/jsonplaceholder-api-tests.postman_collection.json -e ./postman/jsonplaceholder-environment.postman_environment.json -r cli,htmlextra,junitfull --reporter-htmlextra-export ./reports/newman-report.html --reporter-junitfull-export ./reports/newman-results.xml"
   },
   "devDependencies": {
     "newman": "^6.2.3",
-    "newman-reporter-htmlextra": "^1.23.1"
+    "newman-reporter-htmlextra": "^1.23.1",
+    "newman-reporter-junitfull": "^1.0.0"
   }
 }

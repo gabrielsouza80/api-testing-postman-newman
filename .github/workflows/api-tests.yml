@@ -26,12 +26,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Newman tests
-        run: npm run test:report
+      - name: Run Newman API tests and generate reports
+        run: npm run test:ci
 
-      - name: Upload Newman report
+      - name: Upload Newman reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: newman-html-report
-          path: reports/newman-report.html
+          name: newman-reports
+          path: |
+            reports/newman-report.html
+            reports/newman-results.xml

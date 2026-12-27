@@ -1,5 +1,7 @@
 # API Testing Portfolio – JSONPlaceholder
 
+![API Tests](https://github.com/gabrielsouza80/api-testing-postman-newman/actions/workflows/api-tests.yml/badge.svg)
+
 ## 1. Project Overview
 
 This repository presents a professional API testing portfolio built around the public JSONPlaceholder REST API. It demonstrates how to design, document, execute, and automate API tests with Postman, Newman, JavaScript assertions, and GitHub Actions.
@@ -10,7 +12,20 @@ JSONPlaceholder is a fake service, so POST, PUT, PATCH, and DELETE requests simu
 
 The goal of this portfolio is to show a clear QA approach for REST API testing. The project focuses on manual API validation, reusable Postman collections, basic contract checks, negative scenarios, and automated execution in CI/CD.
 
-## 3. Technologies Used
+## 3. Collection Organization
+
+The Postman collection is organized to keep execution simple:
+
+- Smoke Tests
+- CRUD Flow – Posts
+- Posts
+- Users
+- Comments
+- Todos
+- Negative and Edge Cases
+- Contract Tests
+
+## 4. Technologies Used
 
 - Postman
 - Newman
@@ -19,7 +34,7 @@ The goal of this portfolio is to show a clear QA approach for REST API testing. 
 - GitHub Actions
 - Markdown documentation
 
-## 4. API Under Test
+## 5. API Under Test
 
 Base URL: https://jsonplaceholder.typicode.com/
 
@@ -38,7 +53,7 @@ Covered resources and endpoints:
 - GET /users/{id}/todos
 - GET /todos?completed=true
 
-## 5. Test Coverage
+## 6. Test Coverage
 
 The Postman collection includes:
 
@@ -55,15 +70,17 @@ The Postman collection includes:
 Examples of assertions covered in the collection:
 
 - Status code is 200, 201, or the expected code
-- Response time is below 1000ms
+- Response time is below 1500ms
 - Response body is JSON
 - Required fields exist
 - id is a number
 - title, body, email, and name exist where applicable
 - List endpoints return arrays
 - Filtered endpoints return only expected data
+- JSON Schema validation is applied to critical responses
+- createdPostId is captured dynamically from POST /posts
 
-## 6. Project Structure
+## 7. Project Structure
 
 ```text
 .
@@ -74,6 +91,9 @@ Examples of assertions covered in the collection:
 │   ├── api-test-strategy.md
 │   ├── bug-report-examples.md
 │   ├── execution-guide.md
+│   ├── postman-best-practices.md
+│   ├── release-qa-checklist.md
+│   ├── test-execution-evidence.md
 │   └── test-scenarios.md
 ├── .github/
 │   └── workflows/
@@ -82,7 +102,25 @@ Examples of assertions covered in the collection:
 └── .gitignore
 ```
 
-## 7. How to Run with Postman
+## 8. Examples of Validations
+
+The collection demonstrates:
+
+- Status code checks with pm.response.to.have.status
+- Header checks with pm.response.to.have.header
+- Response time checks with a stable threshold below 1500ms
+- Body validation with pm.response.json()
+- Required field checks
+- Data type checks with Chai assertions
+- Array validation for list endpoints
+- Query parameter validation for filtered endpoints
+- JSON Schema checks for posts, users, comments, and todos
+
+## 9. Dynamic Environment Variables
+
+The POST /posts request captures the returned id and stores it in the environment as createdPostId. This shows how Postman can carry values between requests. In JSONPlaceholder, this is only a testing demonstration because the API simulates CRUD and does not persist changes.
+
+## 10. How to Run with Postman
 
 1. Open Postman.
 2. Import the collection from postman/jsonplaceholder-api-tests.postman_collection.json.
@@ -90,7 +128,7 @@ Examples of assertions covered in the collection:
 4. Select the JSONPlaceholder Environment.
 5. Run the collection or individual folders from the Collection Runner.
 
-## 8. How to Run with Newman
+## 11. How to Run with Newman
 
 Install dependencies first:
 
@@ -116,23 +154,45 @@ Generate an HTML report:
 npm run test:report
 ```
 
-## 9. CI/CD with GitHub Actions
+Generate a JUnit/XML report:
 
-The workflow located at .github/workflows/api-tests.yml runs on push and pull_request events targeting main. It installs Node.js, installs dependencies, executes the Newman collection, and uploads the HTML report artifact when available.
+```bash
+npm run test:junit
+```
 
-## 10. QA Practices Demonstrated
+Generate HTML and JUnit/XML reports in a single CI-style run:
+
+```bash
+npm run test:ci
+```
+
+## 12. CI/CD with GitHub Actions
+
+The workflow located at .github/workflows/api-tests.yml runs on push and pull_request events targeting main. It installs Node.js, installs dependencies with npm ci, runs Newman once with CLI, HTML, and JUnit reporters, and uploads both reports as workflow artifacts even when the test step fails.
+
+## 13. JSONPlaceholder Limitations
+
+JSONPlaceholder is a fake API. It is useful for portfolio work because it behaves like a REST service, but some operations are simulated:
+
+- POST, PUT, PATCH, and DELETE do not persist real backend changes.
+- Negative scenarios may return success codes instead of validation errors.
+- The suite validates API behavior, not database side effects.
+
+These limitations are documented on purpose to show critical thinking.
+
+## 14. QA Practices Demonstrated
 
 - Test design for positive and negative scenarios
 - Smoke coverage for critical API paths
 - Functional validation of REST responses
 - Contract-style checks for response shape and types
+- CRUD testing for the /posts resource
+- Evidence-ready execution with HTML and JUnit reports
 - Query parameter validation
 - Repeatable execution with Newman
 - CI/CD automation with GitHub Actions
-- Documentation written for interview-ready portfolio presentation
+- Test documentation: strategy, scenarios, bug reports and release checklist
 
-## 11. Author
+## 15. Author
 
 Prepared by Gabriel Souza.
-
-This repository is intended as a QA portfolio example for API testing interviews and professional discussion.

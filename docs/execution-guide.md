@@ -8,6 +8,8 @@
 4. Select the JSONPlaceholder Environment.
 5. Run the full collection or individual folders from the Collection Runner.
 
+For interviews, use the CRUD Flow – Posts folder to show create, read, update, and delete in a clear order.
+
 ## Run with Newman
 
 Install the project dependencies first:
@@ -34,7 +36,20 @@ Generate the HTML report:
 npm run test:report
 ```
 
+Generate the JUnit report:
+
+```bash
+npm run test:junit
+```
+
+Generate both reports in one CI-style run:
+
+```bash
+npm run test:ci
+```
+
 The HTML report is written to reports/newman-report.html.
+The JUnit report is written to reports/newman-results.xml.
 
 ## Run with GitHub Actions
 
@@ -46,8 +61,8 @@ What the workflow does:
 - Installs Node.js.
 - Installs dependencies.
 - Runs the Newman suite.
-- Generates an HTML report.
-- Uploads the report as a workflow artifact.
+- Generates an HTML report and a JUnit/XML report.
+- Uploads both reports as workflow artifacts.
 
 ## Important Note About JSONPlaceholder
 
