@@ -516,10 +516,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const responseText = pm.response.text();",
-                  "pm.test('Status code is 500 for this fake edge case', function () { pm.response.to.have.status(500); });",
-                  "pm.test('Status text is Internal Server Error', function () { pm.expect(pm.response.status).to.eql('Internal Server Error'); });",
-                  "pm.test('Error body is returned as text', function () { pm.expect(responseText).to.be.a('string'); });"
+                  "pm.test('Status code is 404 for a non-existing post', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Status text is Not Found', function () { pm.expect(pm.response.status).to.eql('Not Found'); });",
+                  "pm.test('Error body is an empty JSON object', function () { pm.expect(pm.response.json()).to.eql({}); });"
                 ]
               }
             }
@@ -1021,11 +1020,10 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const responseText = pm.response.text();",
-                  "pm.test('Status code is 500 for this fake API edge case', function () { pm.response.to.have.status(500); });",
-                  "pm.test('Status text is Internal Server Error', function () { pm.expect(pm.response.status).to.eql('Internal Server Error'); });",
+                  "pm.test('Status code is 404 for a non-existing post', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Status text is Not Found', function () { pm.expect(pm.response.status).to.eql('Not Found'); });",
                   "pm.test('Response time is below 1500ms', function () { pm.expect(pm.response.responseTime).to.be.below(1500); });",
-                  "pm.test('Error body is returned as text instead of a JSON error contract', function () { pm.expect(responseText).to.be.a('string').and.not.empty; });"
+                  "pm.test('Error body is an empty JSON object', function () { pm.expect(pm.response.json()).to.eql({}); });"
                 ]
               }
             }

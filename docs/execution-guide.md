@@ -8,7 +8,7 @@
 4. Select the JSONPlaceholder Environment.
 5. Run the full collection or individual folders from the Collection Runner.
 
-For interviews, use the CRUD Flow – Posts folder to show create, read, update, and delete in a clear order.
+Use the CRUD Flow – Posts folder to show create, read, update, and delete in a clear order.
 
 ## Run with Newman
 

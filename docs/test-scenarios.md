@@ -18,7 +18,7 @@
 | TS-014 | /todos?completed=invalid | GET | Send an invalid completed filter | Return 200 with an empty array in this fake API | Medium |
 | TS-015 | /posts | POST | Submit incomplete payload | Return 201 in JSONPlaceholder, documenting missing validation | Medium |
 | TS-016 | /posts | POST | Submit incorrect data types | Return 201 in JSONPlaceholder, documenting missing validation | Medium |
-| TS-017 | /posts/9999 | PUT | Replace a non-existing post | Return 500 in this fake API edge case | Medium |
+| TS-017 | /posts/9999 | PUT | Replace a non-existing post | Return 404 with an empty JSON object | Medium |
 | TS-018 | /posts/9999 | PATCH | Patch a non-existing post | Return 200 in this fake API, without proving persistence | Medium |
 | TS-019 | /posts/9999 | DELETE | Delete a non-existing post | Return 200 and an empty object in this fake API | Medium |
 | TS-020 | Contract endpoints | GET | Validate schema for posts, users, comments, and todos | Required fields and data types match expected contracts | High |

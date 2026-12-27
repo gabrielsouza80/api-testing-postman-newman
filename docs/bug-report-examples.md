@@ -80,8 +80,10 @@ These examples are written as portfolio artifacts. For JSONPlaceholder, several 
 
 **Expected Result**: A production API should return a controlled 404 or validation-style error contract.
 
-**Actual Result**: JSONPlaceholder returns HTTP 500 with a text error response.
+**Actual Result**: JSONPlaceholder returned HTTP 500 with a text error response.
+
+**Status**: Fixed by the service. It returned 404 when checked in December 2026, and the collection now expects 404.
 
 **Evidence**: Newman report entry for PUT /posts/9999.
 
-**Notes**: The collection documents this as fake-API behavior and avoids treating it as a real backend reliability defect.
+**Notes**: Kept as an example of a defect report followed until its resolution.

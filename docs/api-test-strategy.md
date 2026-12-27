@@ -2,7 +2,7 @@
 
 ## Objective
 
-This strategy explains how the JSONPlaceholder API is validated in a portfolio-ready QA project. The focus is on clear coverage, repeatable execution, critical analysis, and evidence that can be discussed in interviews.
+This strategy explains how the JSONPlaceholder API is validated in a portfolio-ready QA project. The focus is on clear coverage, repeatable execution, critical analysis, and evidence from each run.
 
 ## Scope
 
